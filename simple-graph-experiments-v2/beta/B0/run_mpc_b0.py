@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Deterministic MPC B0 acceptance preflight for the registered N=42 r1 case."""
-import csv, hashlib, json, random, subprocess
+import csv, hashlib, json, random, resource, subprocess, sys, time
 from pathlib import Path
 import networkx as nx
 
@@ -21,10 +21,8 @@ FLOW_SEED = 137691609
 TARGET_LIFE = 0.5
 TARGET_STABILITY = 0.8
 
-import sys
 sys.path.insert(0, str(PIN))
-from yadygaga.frameGenerator import FrameGenerator
-from yadygaga.dynaGraph import MPCDynamicGraph
+from compact_mpc import CompactMPCFramePool
 
 
 def rows(path):
@@ -52,18 +50,44 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
+def progress(done, total):
+    """Write generation progress to stderr without retaining another log copy."""
+    width = 32
+    ratio = done / total if total else 1.0
+    filled = int(width * ratio)
+    elapsed = time.monotonic() - progress.started
+    rate = done / elapsed if elapsed > 0 else 0.0
+    eta = (total - done) / rate if rate > 0 else 0.0
+    rss_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+    bar = "#" * filled + "." * (width - filled)
+    print(
+        f"\rMPC frame search [{bar}] {done:,}/{total:,} "
+        f"{ratio:6.2%} rate={rate:,.0f}/s eta={eta:,.0f}s rss={rss_mb:,.0f}MiB",
+        end="",
+        file=sys.stderr,
+        flush=True,
+    )
+    if done == total:
+        print(file=sys.stderr)
+
+
+progress.started = time.monotonic()
+
+
 def run_once():
     pairs = load_pairs()
     graph = load_graph()
-    pool = FrameGenerator().generateMPCFrames(
-        graph, pairs, trials=TRIALS, p_edge=P_EDGE, seed=POOL_SEED
+    pool = CompactMPCFramePool(
+        graph, pairs, trials=TRIALS, p_edge=P_EDGE, seed=POOL_SEED,
+        progress_callback=progress,
+        progress_every=max(1, TRIALS // 1000),
     )
-    if pool["pairs"] != pairs or len(pairs) != 44:
+    if pool.pairs != pairs or len(pairs) != 44:
         raise AssertionError("MPC pair list does not equal the frozen ns-3 pair manifest")
 
     # Pool-aware exact feasibility timeline. Each selected status consumes one
     # available pool multiplicity; no status or path fallback is permitted.
-    bag = [status for status, indices in pool["cases"].items() for _ in indices]
+    bag = [mask for mask, indices in pool.cases.items() for _ in indices]
     rng = random.Random(TIMELINE_SEED)
     rng.shuffle(bag)
     if len(bag) < FRAMES:
@@ -72,26 +96,25 @@ def run_once():
     next_id = [0] * len(pairs)
     for status in bag[:FRAMES]:
         entry = []
-        for pi, up in enumerate(status):
+        for pi in range(len(pairs)):
+            up = bool(status & (1 << pi))
             entry.append(next_id[pi] if up else None)
             if up:
                 next_id[pi] += 1
         timeline.append(tuple(entry))
 
-    builder = MPCDynamicGraph()
-    builder.buildDynaGraph(
-        timeline, pool, seed=TIMELINE_SEED, no_double=True,
-        allow_hamming_fallback=False, force=False,
-    )
-    selected = builder.selected_frame_indices
-    realized = [pool["idx_to_status"][idx] for idx in selected]
-    requested = [tuple(x is not None for x in row) for row in timeline]
+    selected = pool.select(timeline, seed=TIMELINE_SEED, no_double=True)
+    realized = [pool.idx_to_status[idx] for idx in selected]
+    requested = [sum((1 << i) for i, x in enumerate(row) if x is not None) for row in timeline]
     if requested != realized:
         raise AssertionError("selected MPC statuses are not exactly equal to requested statuses")
+    selected_graphs = pool.regenerate(selected)
+    if len(selected_graphs) != len(selected):
+        raise AssertionError("compact replay did not recover every selected graph")
 
     per_pair = []
     for pi, pair in enumerate(pairs):
-        paths = [pool["per_pair"][pi]["idx_to_path"].get(idx) for idx in selected]
+        paths = [pool.path(pi, idx) for idx in selected]
         up = [path is not None for path in paths]
         per_pair.append({
             "pair_index": pi, "source": pair[0], "destination": pair[1],
@@ -115,7 +138,7 @@ def run_once():
         "selected_frame_indices": selected, "exact_status_match": True,
         "fallbacks": 0, "pair_manifest_sha256": digest(pairs),
         "timeline_sha256": digest(timeline), "selected_frames_sha256": digest(selected),
-        "per_pair": per_pair,
+        "per_pair": per_pair, "memory": pool.memory_summary(),
     }
 
 

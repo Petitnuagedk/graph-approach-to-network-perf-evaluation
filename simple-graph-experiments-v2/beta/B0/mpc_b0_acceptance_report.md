@@ -26,6 +26,36 @@ remained approximately 0.89–0.95 and the observed up-run counts remained
 different from the required 31. The current output is in
 `mpc_b0_acceptance.json`.
 
+## Compact 1,000,000-trial observation — 2026-11-13
+
+The memory-efficient MPC implementation completed the configured one-million-
+trial search without the previous memory failure. It retained compact status
+and path indexes, regenerated only the selected frames, and completed both
+deterministic repetitions.
+
+The acceptance result remained **FAIL**, but the failure was not a crash, pair
+mismatch, path mismatch, or fallback event. Exact 44-pair correspondence,
+exact status/path selection, zero fallback, and reproducibility all passed.
+The life/stability gate failed because the current allocator still shuffles
+the available frame-index bag and takes the first 300 entries. It does not
+solve for a 300-frame combination with 150 up frames and 31 up-runs per pair.
+Representative observed life remained high (for example, pair 0 had 275/300
+up frames, life 0.917, and 26 up-runs; pair 1 had 284/300, life 0.947, and 15
+up-runs).
+
+### Interpretation
+
+This observation does **not** prove that the MPC pool cannot realize the
+registered life/stability target. It proves that the previous memory problem
+has been removed and that the present failure is an allocator/search-design
+failure. The million-trial pool is a valid exact MPC candidate pool, but the
+selected 300-frame sequence is not target-constrained. Increasing the search
+horizon alone therefore cannot establish B0 feasibility.
+
+The next diagnostic must separate frame-count feasibility, temporal run
+feasibility, and path-persistence feasibility. No B1, B2, or B3 execution is
+authorized from this observation.
+
 ## User-confirmed configuration
 
 - Scope: `geodesic_N42_r1`

@@ -9,6 +9,16 @@ acceptance gate, the MPC frame-pool search horizon is doubled from 10,000 to
 unchanged. This is a search-capacity amendment only; it does not permit
 fallback frames, pair substitution, or relaxed life/stability targets.
 
+**Compact-pool observation — 2026-11-13:** The memory-efficient implementation
+completed a one-million-trial exact MPC pool without the prior memory failure.
+The pair manifest, exact status/path matching, zero-fallback rule, and
+reproducibility checks passed. B0 nevertheless remained FAIL because the
+current allocator shuffles the available frame indices and selects 300 frames;
+it does not solve the registered 150-up-frame/31-up-run constraints. The high
+realized life therefore identifies an allocator/search limitation, not proof
+that the MPC topology cannot realize the target. A constrained feasibility
+diagnostic is required before any B0 disposition is changed.
+
 ## First preflight result
 
 The exact C++ selector has been materialized and matched for the available A1

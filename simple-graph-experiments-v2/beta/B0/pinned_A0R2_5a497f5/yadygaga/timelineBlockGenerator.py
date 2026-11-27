@@ -383,10 +383,11 @@ class MPCTimelineBlockGenerator:
       - n_pairs: number of (source,destination) pairs to track
       - path_life: average fraction of frames where a pair is up (0..1)
       - stability: average stability for up blocks per pair (0..1)
-      - mode: 'sync' or 'indep'
-          - 'sync' (default) builds a single global up/down block timeline and
-            replicates it across all pairs (useful when pairs are correlated).
-          - 'indep' builds independent timelines per pair (same stats but different placements).
+            - mode: 'sync' or 'indep'
+                    - 'indep' (default) builds independent timelines per pair (same stats
+                        but different placements).
+                    - 'sync' builds a single global up/down block timeline and replicates
+                        it across all pairs as an explicit fallback.
       - seed: optional random seed for deterministic generation
 
     The generate() method returns a list of frame-state tuples:
@@ -399,7 +400,7 @@ class MPCTimelineBlockGenerator:
         n_pairs: int,
         path_life: float,
         stability: float,
-        mode: str = "sync",
+        mode: str = "indep",
         seed: int = None,
         pathPersistency: float = 0.0,
     ):

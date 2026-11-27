@@ -1,0 +1,7 @@
+# BR0 proposals (written before BR0 results)
+
+1. **Column generation.** Use the current status-vector LP as the restricted master. Price a new status by solving a maximum-weight connected-partition problem with CP-SAT, where pair weights are the dual coefficients and each status is induced by one graph realization. Add priced statuses until no negative reduced-cost column remains, or report a solver bound. This needs user approval and a new preregistration because it introduces CP-SAT pricing; it remains a proposal under the no-generator-edit rule.
+
+2. **Partition-walk sampler.** Walk over connected partitions with local boundary-node moves, preserving the existing sampler as the control. Measure marginal life, status diversity, and temporal ordering. Before treating sparsification within parts as valid, test that shortest-path groups still vary across adjacent samples; otherwise persistency is structurally inert. This needs a generator-method proposal, code review, and a separate authorized characterization; it is not implemented here.
+
+3. **Acceptance alternatives.** Replace exact per-pair U/K targets with a preregistered aggregate rule such as mean absolute life error <= 0.05 and worst-pair error <= 0.10, while logging pair life, stability, and persistency as covariates. A separate design is probe plus `k` background pairs, with `k` fixed before execution. Either changes the estimand and needs user approval plus a new preregistration; neither is executed in BR0.

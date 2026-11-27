@@ -399,7 +399,7 @@ class MPCTimelineBlockGenerator:
         n_pairs: int,
         path_life: float,
         stability: float,
-        mode: str = "sync",
+        mode: str = "indep",
         seed: int = None,
         pathPersistency: float = 0.0,
     ):

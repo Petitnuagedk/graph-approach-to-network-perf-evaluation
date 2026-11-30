@@ -1,0 +1,25 @@
+# BP0 gates
+
+**Step 0 housekeeping — written before BP0 results:** All-transmitting-pair constraint: UNRESOLVED (BR0-BR2). Pool-level life LP passed (eps*=0 at 0.5); temporal LP not run (resource_limit); no feasibility or infeasibility claim. Exact-target work frozen; partition-walk sampler remains a proposal requiring user approval.
+
+**Pair reconciliation — read-only:** N=42 has 43 registered background flows plus one designated probe pair, hence 44 transmitting pairs in the MPC pool. BP0 constrains only the probe pair.
+
+**Amendment 3 post-processing — 2026-11-27:** S2 PASS for geodesic pooled traces (5/5 bins with at least 3 traces); S3 FAIL for required geodesic cells (rho(A,Dbar)=0.1046 for Y and 0.1766 for E, below 0.6). S4 manifest verification PASS. Existing Amendment 2 traces only were read; no generation or ns-3 was run. Stop before P0/pilot and write a widening or metric proposal; no Beta launch and no B1.
+
+**Amendment 4 post-mortem — 2026-11-27:** Descriptive only, written after BP0 results; S3 FAIL remains unchanged and no gate was rescued or relaxed. Existing outputs were read-only; no generation, P0, or ns-3 was run. Geodesic D-bar ties/near-zero values do not explain the failure: Y zero fraction 0, E zero fraction 0.0833; geodesic rho(A,Dbar) remains 0.1046/0.1766. See amendment_4/report_amendment_4.md and its manifest.
+
+**Amendment 5 waiver — 2026-11-27:** S3 FAIL (geodesic rho(A,Dbar): Y=0.1046, E=0.1766) WAIVED by user decision as an explicit deviation. The gate was not amended or relaxed. Reason: S3 was weak evidence by prereg disclosure and Dbar is a poor tracking covariate at mean degree ~6. The waiver does not establish that A measures dynamics. New matched-density selection only; ns-3 build/P0 prerequisites were not confirmable, so no P0 or pilot was run.
+
+**Amendment 6 prerequisite audit — 2026-11-27:** A4.5 seed-42 AODV/OLSR record and config.json were not found; ns-3 identity, P0 counts, and frame accounting are not comparable. Option (c): propose an A4.5 re-baseline. No ns-3 execution, P0, or pilot; Beta pilot variants 0/40 and Alpha protocol variants 0.
+
+**Amendment 7 final search — 2026-11-27:** The directory-pattern search found `simple-graph-experiments-v2/alpha/A4/A4.5` and its geodesic N=42 seed-42 AODV/OLSR records. Stop rule triggered before R0, P0, pilot, or legacy-golden execution. A4.5 config records `ns3_version: unknown`, null source hash, zero warm-up, and 420 repeated static frames; no equivalence claim is made. Beta pilot variants remain 0/40 and Alpha protocol variants 0.
+
+**Amendment 8 P0 — 2026-11-27:** A4.5 extraction completed. AODV P0 was attempted once with the registered A4.5 argument values, but the BP0 wrapper passed separate launcher arguments instead of the historical single run-string form; ns3 rejected them before graph-run execution and exited 1. OLSR was not attempted. Required P0 fields were therefore not observed, no retry was made, and the pilot was not run. Beta pilot variants remain 0/40 and Alpha protocol variants 0.
+
+**Amendment 9 prerequisite stop — 2026-11-27:** A4.5 `prereg.md` specifies static all-links-up accounting but does not specify dynamic-trace warm-up, trace length, or total-frame replay accounting. Per preregistration, Amendment 9 stopped before patch-timeline/flow checks, launcher dry-run/fix, and all simulation. Amendment 8's invalid P0 charge remains 1; Amendment 9 charge is 0. Beta pilot variants remain 0/40 and Alpha protocol variants 0.
+
+**Amendment 10 trace-input stop — 2026-11-27:** User clarification registered 120 dynamic warm-up frames plus 300 dynamic trace frames at 1 fps for N=42. Read-only inspection found no replayable frame path or stored frame file for the 15 selected trace IDs; only summary records and frame hashes are present. Existing differently named dynamic frames were not substituted. Launcher dry-run and pilot were not entered. Amendment 10 charge is 0; Beta pilot variants remain 0/40 and Alpha protocol variants 0.
+
+**Amendment 10 resource-guard stop — 2026-11-27:** The prior frame-location stop was corrected: all 15 historical frame sources were recovered and verified. The registered deterministic 420-frame inputs were built, the 30-variant dry-run passed, and 30 empty output directories were created. All 30 launch attempts then failed the mandatory zero-swap guard before ns-3 invocation (`swap_used=1147192 kB`); no simulation started and no retry is authorized. Amendment 10 contributes 30 pre-launch failed attempts; with the invalid Amendment 8 charge, Beta pilot variants are 31/40. Protocol variants (Alpha ledger): 0.
+
+**Amendment 11 execution and analysis — 2026-11-27:** User-authorized retry after swap deactivation completed 30/30 exit-code-zero ns-3 runs, covering 15 selected traces under AODV and OLSR. Every run applied 420 frames and produced a replay result. Descriptive aggregation and four no-fit plots were generated. The registered batch is complete and stopped; no extension is authorized. Beta pilot variants remain 31/40; Protocol variants (Alpha ledger): 0.

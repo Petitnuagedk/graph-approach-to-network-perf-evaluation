@@ -7,3 +7,4 @@
 - Historical outputs and prior results are read-only unless a preregistration explicitly authorizes a new file. Never delete or rewrite historical result artifacts merely to reduce file count; consolidate documentation, not evidence.
 - When a prerequisite is missing, ambiguous, or not reproducible, explain the blocker in plain language and stop before execution. Do not substitute similarly named inputs, infer provenance, or continue past a registered gate.
 - Keep gate decisions append-only and distinguish stopped, invalid, waived, skipped, and executed states. Never convert a stopped or invalid historical record into a pass.
+- For any process expected to run longer than one minute, provide a visible progress indicator or progress bar that reports meaningful progress and remains usable in non-interactive logs.

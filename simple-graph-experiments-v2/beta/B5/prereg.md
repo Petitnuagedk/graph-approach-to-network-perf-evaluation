@@ -74,3 +74,21 @@ The active B5 scope is reduced to `N=42` and `N=92` for all five families and bo
 The amended target is 10 family-size strata, 160 E-grid rows, and 10,000 Y-grid rows before selection. The final selected protocol target is `5 families × 2 sizes × 2 sources × 5 adversity cells × 2 protocols = 200` variants. The literal adversity metric, source separation, rank selection, seeds, graph inputs, protocol settings, and stop conditions are unchanged except for the removed size.
 
 The stopped partial run is not a pass and does not produce a complete candidate ledger. Its output files remain historical partial artifacts under the original candidate-input directory. The continuation must use a fresh output directory, write an incremental ledger, verify all existing hashes before reuse, and stop before ns-3 until the amended G0–G3 row-count and resource gates pass.
+
+## Amendment — E-only clean continuation
+
+**Date:** 2026-11-30. **Status:** authorized. **Stable amendment title:** B5 E-only clean continuation. **Pre-amendment preregistration SHA-256:** `9ece45011e82929baf1bc023362b2a75535762831f63a3aa50cb5bb80ba8f4f4`.
+
+The active B5 Y/E continuation is stopped cleanly and remains historical. The prospective continuation runs **E only** over the amended `N=42,92` scope and all five registered families. Existing Y ledger rows and frame files are retained read-only and are not recomputed. Existing E rows are reused only by exact `row_id`; missing E rows are appended to the same reduced ledger after hash/provenance checks. No Y rows, ns-3 runs, protocol variants, substitutions, clamping, or deletion of historical outputs are authorized.
+
+The E-only continuation must run at `nice 19`, with at most two workers, `MemAvailable >= 8 GiB`, zero active swap, and visible progress suitable for non-interactive logs. It stops after the E block and records the final E/Y ledger counts append-only.
+
+## Amendment — B6 E-only protocol replay
+
+**Date:** 2026-11-30. **Status:** authorized by user; protocol execution remains conditional on the recorded B6 preflight. **Stable amendment title:** B6 E-only protocol replay. **Pre-amendment preregistration SHA-256:** `c12b2a20d558330f89d57796f2739e5c31782c708f370a5c4dfce804f429bb8b`.
+
+The user authorizes the next stage using only the completed E block from the amended N=42/N=92 scope. B6 covers five registered adversity-rank cells in each of the ten family-size strata (`geodesic`, `rgg`, `ws`, `er`, and `ba`; N=42 and N=92), with AODV and OLSR for each selected cell: 50 selected E cells and 100 protocol variants total. Y, N=162, DSDV, retries, substitutions, clamping, and pooling with geodesic E are excluded.
+
+The fixed A1 probe pair and the A4.5 replay configuration are retained: interpolation OFF, 7B channel, 802.11g, 20 dBm, 50 kbps, 1024-byte packets, 1 fps, ns-3 seed 42, deterministic B6 flow seeds, and the static all-up warm-up convention of 120 frames for N=42 and 180 frames for N=92 followed by the 300-frame E trace. The prepared inputs and command plan are under `beta/B6/runs_e_only/`; the runner is `beta/B6/run_b6.py`.
+
+Execution requires a fresh B6 output root, exact B5 frame and graph hash verification, `MemAvailable >= 8 GiB`, zero used swap, at most two workers, and visible progress. Every attempted variant receives an append-only result record; failed runs remain failed and are not retried. The run must stop if any B6 preflight condition or artifact check fails.

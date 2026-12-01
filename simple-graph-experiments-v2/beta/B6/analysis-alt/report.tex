@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,booktabs,graphicx}
+\title{Alternative adversity analysis, B6 E-only}
+\begin{document}
+\maketitle
+\section{Definitions}
+The literal metric is $A=N[\lambda+(1-\bar H)]$. The alternative is $A_{rel}=N[\lambda+(1-\bar H/H_{sk})]$, with $D_{lit}=1-\bar H$ and $D_{rel}=1-\bar H/H_{sk}$.
+\section{Data and provenance}
+The analysis used 50 selected B6 E traces and 100 existing read-only protocol results. No trace or protocol run was created.
+\section{Recomputation check}
+All 50 selected traces were hash verified and recomputed. The maximum absolute difference between recomputed and ledger $A$ was recorded in the CSV outputs.
+\section{Ordering comparison}
+Ordering, rank flips, selection overlap, and weight sensitivity are in per-stratum CSV tables. Figures show family colours and source markers.
+\section{Component structure}
+Component correlations and edge-up variance shares are in the CSV tables. Probe uptime is informative here because the source is E.
+\section{Performance association}
+Existing AODV and OLSR results were joined without pooling. Spearman results, sample sizes, and coarse labels are in the performance association CSV. No fitted trends or significance claims are made.
+\section{Limitations}
+$A_{rel}$ is a proposal and untested as a predictor. $H_{sk}$ is a property of the skeleton, so $A_{rel}$ hides which graphs are structurally fragile. $A_{rel}$ can be negative. There is one graph realization per family-size cell. Source Y has i.i.d. edge draws and source E failed its own validation gates, so neither is a controlled dynamics axis. The sample size per stratum is small.
+\par
+Variants spent: 0.
+\end{document}

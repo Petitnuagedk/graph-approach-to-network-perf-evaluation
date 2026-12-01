@@ -23,3 +23,31 @@ Rank ordering is `(A, path_life, stability, persistency, source_class, graph_id)
 5. Profile five fixed feasible Y candidates at each N in `{42,92,162}` on scratch. Record elapsed timings for graph load, generator, metric, and serialization; the named-component 90% accounting gate fails if the current monolithic metric function prevents lambda/efficiency/centralization decomposition.
 
 No T1–T5 work is authorized by this preregistration. Stop after T0 and wait for user authorization, including after a failed gate.
+
+## T1–T5 staged follow-on plan — planning record
+
+**Recorded:** 2026-11-30. **Status:** planned only; no effective work, protocol variants, ns-3 execution, or source-class decision is authorized by this section. This section records the intended follow-on questions and gates so that later authorization cannot silently change their scope. Each stage must stop at its own gate and await explicit user authorization before the next stage begins.
+
+### T1 — completed-stratum rank-separation audit
+
+Use only fully completed, independently verified strata available at the snapshot time. Record exactly which family-size-source strata are complete; do not infer completion from similar files or substitute incomplete inputs. Test whether the effective adversity levels are at least five per stratum and whether selected adjacent rank differences exceed two pooled standard deviations. Any failed condition stops T1 and prevents T2–T5 execution.
+
+### T2 — metric and caching comparison
+
+Compare three labelled approaches without changing the registered literal rank semantics: **L**, the literal implementation; **X**, exact optimization/caching with maximum absolute `delta(A) <= 1e-9`; and **S**, a pair-subsample screen. For S, require within-stratum Spearman correlation `rho >= 0.98` and maximum `|delta(A/N)| <= 0.01`. Measure speed even if an accuracy gate fails. No approximation may be presented as the literal metric.
+
+### T3 — targeted-search design study
+
+Evaluate cheaper targeted-search strategies only after separate preregistration. T3 may not decide rank semantics autonomously. Before execution, the user must choose whether targeted-search ranks mean quantiles of the exhaustive grid or positions on the observed `[min,max]` interval. The chosen interpretation, search budget, stopping rule, and failure handling must be recorded before T3 starts.
+
+### T4 — `Y-mem` proposal only
+
+Prepare a preregistration-ready design for a separate source class named **Y-mem**, using the A2d item-1 per-edge memory sampler. Y-mem must remain separately labelled and must never be pooled with Y. The proposal must state its generator identity, provenance, numeric feasibility and fidelity gates, metric definition, rank interpretation, and resource limits. T4 is proposal-only; no Y-mem generation or comparison is authorized by this record.
+
+### T5 — decision table
+
+Produce one decision table comparing: **A**, continue exhaustive generation; **B**, adopt the T3 search; and **C**, change the Y source using the T4 proposal. The table must report measured cost and evidence, identify which gates passed or failed, state what each option changes about the meaning of adversity rank 0.25, and preserve stopped, invalid, waived, skipped, and executed states distinctly. T5 is analysis and documentation only unless separately authorized.
+
+### Common follow-on restrictions
+
+T1–T5 remain generator/metric-design work only: zero ns-3 runs and zero protocol variants. The B5 continuation and all live or historical B5 outputs remain protected. Each stage requires a fresh preregistration-hash check, resource and process guard, and append-only gate entry. No stage may silently retry, clamp, substitute, overwrite, or convert a failed gate into a pass.

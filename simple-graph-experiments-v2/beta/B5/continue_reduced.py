@@ -20,6 +20,7 @@ SIZES = (42, 92)
 Y_LEVELS = tuple(round(i / 10, 1) for i in range(1, 11))
 E_PI = (0.3, 0.5, 0.7, 0.9)
 E_L = (2.0, 4.0, 8.0, 16.0)
+RUN_Y = False  # B5 E-only clean continuation; existing Y rows remain read-only.
 
 spec = importlib.util.spec_from_file_location("bp0_reference_reduced", REFERENCE_PATH)
 if spec is None or spec.loader is None:
@@ -90,6 +91,8 @@ def main():
             for stability in Y_LEVELS:
                 for persistency in Y_LEVELS:
                     row_id = f"Y_{graph_id}_{life:.1f}_{stability:.1f}_{persistency:.1f}_0.5_42"
+                    if not RUN_Y:
+                        continue
                     if row_id in done:
                         continue
                     row = {"row_id": row_id, "source_class": "Y", "generator": "YaDyGaGa", "family": family, "N": size, "graph_id": graph_id, "graph_sha256": graph_hash, "path_life": life, "stability": stability, "persistency": persistency, "p_edge": 0.5, "seed": 42}
@@ -119,6 +122,7 @@ def main():
                 except Exception as exc:
                     row.update({"status": "failed_exception", "reason": repr(exc)})
                 append_row(row); done[row_id] = row
+                print(f"E progress: {family}_N{size} pi={pi:g} L={duration:g}; ledger_rows={len(done)}", flush=True)
         print(f"finished {graph_id}; ledger_rows={len(done)}", flush=True)
     print(json.dumps({"rows": len(done), "expected_rows": 10160, "ns3_started": False}, indent=2))
 
